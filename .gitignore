@@ -1,0 +1,22 @@
+
+# Visual Studio temporary files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+bin/
+obj/
+
+# Temporary files
+*.tmp
+*.log
+
+# Local database files
+*.mdf
+*.ldf
+
+# Local secrets
+appsettings.Development.json
