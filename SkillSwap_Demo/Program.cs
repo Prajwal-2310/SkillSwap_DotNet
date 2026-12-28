@@ -7,7 +7,7 @@ namespace SkillSwap_Demo
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +27,7 @@ namespace SkillSwap_Demo
                     .AddDefaultTokenProviders();
 
             var app = builder.Build();
+            await IdentitySeeder.SeedRolesAsync(app.Services);
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
