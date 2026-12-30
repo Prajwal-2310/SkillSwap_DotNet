@@ -1,0 +1,80 @@
+
+@model List<SkillSwap_Demo.DTOs.Skill.UserSkillDto>
+
+@{
+    ViewData["Title"] = "My Skills";
+}
+
+<h2>My Skills</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Add New Skill
+    </a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You haven't added any skills yet.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Skill</th>
+                <th>Type</th>
+                <th>Proficiency</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var skill in Model)
+            {
+                <tr>
+                    <td>@skill.SkillName</td>
+                    <td>@skill.SkillType</td>
+                    <td>@skill.ProficiencyLevel</td>
+                    <td>@skill.Description</td>
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@skill.Id"
+                           class="btn btn-sm btn-warning">
+                            Edit
+                        </a>
+
+                        <form asp-action="Delete"
+                              asp-route-id="@skill.Id"
+                              method="post"
+                              style="display:inline">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Remove this skill listing?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

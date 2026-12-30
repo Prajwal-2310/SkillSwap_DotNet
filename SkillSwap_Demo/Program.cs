@@ -2,6 +2,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SkillSwap_Demo.Data;
 using SkillSwap_Demo.Models;
+using SkillSwap_Demo.Repositories.Interfaces;
+using SkillSwap_Demo.Repositories.Implementations;
+using SkillSwap_Demo.Services.Interfaces;
+using SkillSwap_Demo.Services.Implementations;
 
 namespace SkillSwap_Demo
 {
@@ -20,6 +24,12 @@ namespace SkillSwap_Demo
                     builder.Configuration.GetConnectionString("DefaultConnection")
             ));
 
+            // Skill Management dependencies
+            builder.Services.AddScoped<ISkillRepository, SkillRepository>();
+            builder.Services.AddScoped<ISkillService, SkillService>();
+            builder.Services.AddScoped<IUserSkillRepository, UserSkillRepository>();
+            builder.Services.AddScoped<IUserSkillService, UserSkillService>();
+            
             // Add Identity services with ApplicationUser and IdentityRole
             builder.Services
                     .AddIdentity<ApplicationUser, IdentityRole>()
