@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SkillSwap_Demo.DTOs.Auth;
 using SkillSwap_Demo.Services.Interfaces;
@@ -15,6 +16,7 @@ namespace SkillSwap_Demo.Controllers
         }
 
         // GET: Register
+        [AllowAnonymous]
         [HttpGet]
         public IActionResult Register()
         {
@@ -22,6 +24,7 @@ namespace SkillSwap_Demo.Controllers
         }
 
         // POST: Register
+        [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(
@@ -44,6 +47,7 @@ namespace SkillSwap_Demo.Controllers
         }
 
         // GET: Login
+        [AllowAnonymous]
         [HttpGet]
         public IActionResult Login()
         {
@@ -51,6 +55,7 @@ namespace SkillSwap_Demo.Controllers
         }
 
         // POST: Login
+        [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(
@@ -73,6 +78,7 @@ namespace SkillSwap_Demo.Controllers
         }
 
         // POST: Logout
+        [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
@@ -80,6 +86,13 @@ namespace SkillSwap_Demo.Controllers
             await _authService.LogoutAsync();
 
             return RedirectToAction("Login");
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return View();
         }
     }
 }

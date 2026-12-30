@@ -1,0 +1,44 @@
+﻿@model SkillSwap_Demo.DTOs.User.UserProfileDto
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header">
+            <h3>My Profile</h3>
+        </div>
+
+        <div class="card-body">
+
+            <p><strong>Full Name:</strong> @Model.FullName</p>
+
+            <p><strong>Email:</strong> @Model.Email</p>
+
+            <p><strong>Location:</strong> @(Model.Location ?? "Not provided")</p>
+
+            <p><strong>Learning Mode:</strong> @Model.LearningMode</p>
+
+            <p><strong>Availability:</strong> @(Model.Availability ?? "Not provided")</p>
+
+            <p>
+                <strong>Account Status:</strong>
+                @(Model.IsActive ? "Active" : "Inactive")
+            </p>
+
+            <a asp-controller="Profile"
+               asp-action="Edit"
+               class="btn btn-primary">
+                Edit Profile
+            </a>
+
+            <a asp-controller="Profile"
+               asp-action="ChangePassword"
+               class="btn btn-warning">
+                Change Password
+            </a>
+
+        </div>
+    </div>
+</div>
