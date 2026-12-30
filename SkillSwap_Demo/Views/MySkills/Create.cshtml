@@ -1,0 +1,79 @@
+
+@model SkillSwap_Demo.DTOs.Skill.AddUserSkillDto
+
+@{
+    ViewData["Title"] = "Add Skill";
+}
+
+<h2>Add Skill to My Profile</h2>
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="SkillId" class="form-label">
+            Select Skill
+        </label>
+
+        <select asp-for="SkillId"
+                asp-items="ViewBag.Skills"
+                class="form-select">
+            <option value="">-- Select a Skill --</option>
+        </select>
+
+        <span asp-validation-for="SkillId"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SkillType" class="form-label">
+            Skill Type
+        </label>
+
+        <select asp-for="SkillType"
+                asp-items="Html.GetEnumSelectList<SkillSwap_Demo.Enums.SkillType>()"
+                class="form-select">
+            <option value="">-- Select Type --</option>
+        </select>
+
+        <span asp-validation-for="SkillType"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ProficiencyLevel" class="form-label">
+            Proficiency Level
+        </label>
+
+        <select asp-for="ProficiencyLevel"
+                asp-items="Html.GetEnumSelectList<SkillSwap_Demo.Enums.ProficiencyLevel>()"
+                class="form-select">
+            <option value="">-- Select Proficiency --</option>
+        </select>
+
+        <span asp-validation-for="ProficiencyLevel"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description"
+                  class="form-control"></textarea>
+        <span asp-validation-for="Description"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Add Skill
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

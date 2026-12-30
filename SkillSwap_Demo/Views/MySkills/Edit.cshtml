@@ -1,0 +1,66 @@
+
+@model SkillSwap_Demo.DTOs.Skill.UpdateUserSkillDto
+
+@{
+    ViewData["Title"] = "Edit Skill";
+}
+
+<h2>Edit Skill Listing</h2>
+
+<div class="mb-3">
+    <strong>Skill:</strong> @ViewBag.SkillName
+</div>
+
+<form asp-action="Edit" method="post">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="SkillType" class="form-label">
+            Skill Type
+        </label>
+
+        <select asp-for="SkillType"
+                asp-items="Html.GetEnumSelectList<SkillSwap_Demo.Enums.SkillType>()"
+                class="form-select">
+        </select>
+
+        <span asp-validation-for="SkillType"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ProficiencyLevel" class="form-label">
+            Proficiency Level
+        </label>
+
+        <select asp-for="ProficiencyLevel"
+                asp-items="Html.GetEnumSelectList<SkillSwap_Demo.Enums.ProficiencyLevel>()"
+                class="form-select">
+        </select>
+
+        <span asp-validation-for="ProficiencyLevel"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description"
+                  class="form-control"></textarea>
+        <span asp-validation-for="Description"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save Changes
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
