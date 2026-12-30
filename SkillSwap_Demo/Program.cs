@@ -1,9 +1,12 @@
+
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SkillSwap_Demo.Data;
 using SkillSwap_Demo.Models;
 using SkillSwap_Demo.Services.Interfaces;
 using SkillSwap_Demo.Services.Implementations;
+using SkillSwap_Demo.Repositories.Interfaces;
+using SkillSwap_Demo.Repositories.Implementations;
 
 namespace SkillSwap_Demo
 {
@@ -50,9 +53,15 @@ namespace SkillSwap_Demo
                 options.SlidingExpiration = true;
             });
 
-            // Dependency Injection
+            // Authentication and User services
             builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<IUserService, UserService>();
+
+            // Skill Management dependencies
+            builder.Services.AddScoped<ISkillRepository, SkillRepository>();
+            builder.Services.AddScoped<ISkillService, SkillService>();
+            builder.Services.AddScoped<IUserSkillRepository, UserSkillRepository>();
+            builder.Services.AddScoped<IUserSkillService, UserSkillService>();
 
             var app = builder.Build();
 
