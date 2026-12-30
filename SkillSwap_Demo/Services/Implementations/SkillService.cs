@@ -114,8 +114,31 @@ namespace SkillSwap_Demo.Services.Implementations
                 Id = skill.Id,
                 Name = skill.Name,
                 Description = skill.Description,
-                IsActive = skill.IsActive
+                IsActive = skill.IsActive,
+                CreatedAt = skill.CreatedAt
             };
+        }
+
+        public async Task<(bool Success, string Message)> ActivateAsync(int id)
+        {
+            var skill = await _repository.GetByIdAsync(id);
+
+            if (skill == null)
+            {
+                return (false, "Skill not found.");
+            }
+
+            if (skill.IsActive)
+            {
+                return (false, "This skill is already active.");
+            }
+
+            skill.IsActive = true;
+
+            await _repository.UpdateAsync(skill);
+            await _repository.SaveChangesAsync();
+
+            return (true, "Skill activated successfully.");
         }
     }
 }

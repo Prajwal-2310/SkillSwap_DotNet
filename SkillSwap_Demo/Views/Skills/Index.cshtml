@@ -46,17 +46,25 @@
                         }
                     </td>
                     <td>
+                        <a asp-action="Details"
+                           asp-route-id="@skill.Id"
+                           class="btn btn-sm btn-info">
+                            Details
+                        </a>
+
                         <a asp-action="Edit"
                            asp-route-id="@skill.Id"
-                           class="btn btn-sm btn-warning">Edit</a>
+                           class="btn btn-sm btn-warning">
+                            Edit
+                        </a>
 
                         @if (skill.IsActive)
                         {
                             <form asp-action="Deactivate"
                                   asp-route-id="@skill.Id"
                                   method="post"
-                                  class="d-inline">
-                                @Html.AntiForgeryToken()
+                                  style="display:inline">
+
                                 <button type="submit"
                                         class="btn btn-sm btn-danger"
                                         onclick="return confirm('Deactivate this skill?')">
@@ -64,6 +72,21 @@
                                 </button>
                             </form>
                         }
+                        else
+                        {
+                            <form asp-action="Activate"
+                                  asp-route-id="@skill.Id"
+                                  method="post"
+                                  style="display:inline">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-success"
+                                        onclick="return confirm('Activate this skill?')">
+                                    Activate
+                                </button>
+                            </form>
+                        }
+
                     </td>
                 </tr>
             }

@@ -9,5 +9,7 @@ namespace SkillSwap_Demo.DTOs.Skill
         public string? Description { get; set; }
 
         public bool IsActive { get; set; }
+
+        public DateTime CreatedAt { get; set; }
     }
 }

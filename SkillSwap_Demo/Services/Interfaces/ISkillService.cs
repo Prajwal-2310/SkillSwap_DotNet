@@ -16,5 +16,7 @@ namespace SkillSwap_Demo.Services.Interfaces
             int id, UpdateSkillDto dto);
 
         Task<(bool Success, string Message)> DeactivateAsync(int id);
+
+        Task<(bool Success, string Message)> ActivateAsync(int id);
     }
 }
