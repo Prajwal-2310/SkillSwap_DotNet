@@ -109,5 +109,30 @@ namespace SkillSwap_Demo.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
+        {
+            var skill = await _skillService.GetByIdAsync(id);
+
+            if (skill == null)
+            {
+                return NotFound();
+            }
+
+            return View(skill);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Activate(int id)
+        {
+            var result = await _skillService.ActivateAsync(id);
+
+            TempData[result.Success ? "SuccessMessage" : "ErrorMessage"]
+                = result.Message;
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
