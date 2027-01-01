@@ -23,6 +23,7 @@ namespace SkillSwap_Demo.Models
         public ExchangeRequestStatus Status { get; set; } = ExchangeRequestStatus.PENDING;
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? RespondedAt { get; set; } = DateTime.UtcNow;
 
         public ApplicationUser Sender { get; set; } = null!;
         public ApplicationUser Receiver { get; set; } = null!;

@@ -1,0 +1,199 @@
+﻿@model SkillSwap_Demo.ViewModels.FeedbackViewModel
+@using SkillSwap_Demo.Enums
+
+@{
+    ViewData["Title"] = "Feedback Details";
+}
+
+<div class="container py-4">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Feedback Details</h2>
+            <p class="text-muted mb-0">
+                Complete information about submitted feedback.
+            </p>
+        </div>
+
+        <a asp-action="MyFeedback"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back
+        </a>
+    </div>
+
+    <!-- Feedback Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <!-- Card Header -->
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-chat-square-text me-2"></i>
+                        Feedback #@Model.Id
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- Feedback Status -->
+                    <div class="mb-4">
+                        <label class="text-muted small fw-semibold">
+                            APPROVAL STATUS
+                        </label>
+
+                        <div class="mt-2">
+                            @if (Model.Status == FeedbackStatus.PENDING)
+                            {
+                                <span class="badge bg-warning text-dark fs-6">
+                                    Pending Approval
+                                </span>
+                            }
+                            else if (Model.Status == FeedbackStatus.APPROVED)
+                            {
+                                <span class="badge bg-success fs-6">
+                                    Approved
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger fs-6">
+                                    Rejected
+                                </span>
+                            }
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- Reviewer and Reviewee -->
+                    <h5 class="fw-bold mb-3">Participant Information</h5>
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-6">
+                            <div class="border rounded p-3 h-100">
+                                <small class="text-muted">
+                                    REVIEWER
+                                </small>
+
+                                <h6 class="fw-semibold mt-2 mb-0">
+                                    <i class="bi bi-person-circle me-2"></i>
+                                    @Model.ReviewerName
+                                </h6>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="border rounded p-3 h-100">
+                                <small class="text-muted">
+                                    REVIEWEE
+                                </small>
+
+                                <h6 class="fw-semibold mt-2 mb-0">
+                                    <i class="bi bi-person-circle me-2"></i>
+                                    @Model.RevieweeName
+                                </h6>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- Session Information -->
+                    <h5 class="fw-bold mb-3">Learning Session Information</h5>
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-6">
+                            <small class="text-muted">
+                                SESSION ID
+                            </small>
+                            <p class="fw-semibold mb-0">
+                                #@Model.LearningSessionId
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">
+                                SESSION TITLE
+                            </small>
+                            <p class="fw-semibold mb-0">
+                                @Model.SessionTitle
+                            </p>
+                        </div>
+
+                        <div class="col-md-12">
+                            <small class="text-muted">
+                                SKILL REVIEWED
+                            </small>
+                            <p class="mb-0">
+                                <span class="badge bg-info text-dark">
+                                    @Model.SkillName
+                                </span>
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- Rating -->
+                    <h5 class="fw-bold mb-3">Rating</h5>
+
+                    <div class="mb-4">
+
+                        <div class="mb-2">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                if (i <= Model.Rating)
+                                {
+                                    <i class="bi bi-star-fill text-warning fs-4"></i>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-star text-warning fs-4"></i>
+                                }
+                            }
+                        </div>
+
+                        <h4 class="fw-bold">
+                            @Model.Rating / 5
+                        </h4>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- Comments -->
+                    <h5 class="fw-bold mb-3">Feedback Comments</h5>
+
+                    <div class="bg-light rounded p-4 mb-4">
+                        <p class="mb-0">
+                            @Model.Comments
+                        </p>
+                    </div>
+
+                    <!-- Submission Date -->
+                    <div>
+                        <small class="text-muted">
+                            SUBMITTED ON
+                        </small>
+
+                        <p class="fw-semibold mb-0">
+                            <i class="bi bi-calendar3 me-2"></i>
+                            @Model.CreatedAt.ToString("dd MMMM yyyy, hh:mm tt")
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

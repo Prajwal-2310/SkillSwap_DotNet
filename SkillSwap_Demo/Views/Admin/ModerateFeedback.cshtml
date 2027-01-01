@@ -1,0 +1,146 @@
+﻿@model SkillSwap_Demo.ViewModels.FeedbackModerationViewModel
+
+@{
+    ViewData["Title"] = "Moderate Feedback";
+    var feedback = ViewBag.Feedback as SkillSwap_Demo.ViewModels.FeedbackViewModel;
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-warning">
+                    <h4 class="mb-0">Feedback Moderation</h4>
+                </div>
+
+                <div class="card-body">
+
+                    @if (feedback != null)
+                    {
+                        <h5 class="mb-3">Feedback Information</h5>
+
+                        <div class="mb-2">
+                            <strong>Feedback ID:</strong>
+                            @feedback.Id
+                        </div>
+
+                        <div class="mb-2">
+                            <strong>Reviewer:</strong>
+                            @feedback.ReviewerName
+                        </div>
+
+                        <div class="mb-2">
+                            <strong>Reviewee:</strong>
+                            @feedback.RevieweeName
+                        </div>
+
+                        <div class="mb-2">
+                            <strong>Learning Session:</strong>
+                            @feedback.SessionTitle
+                        </div>
+
+                        <div class="mb-2">
+                            <strong>Skill:</strong>
+                            @feedback.SkillName
+                        </div>
+
+                        <div class="mb-2">
+                            <strong>Rating:</strong>
+                            <span class="text-warning">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= feedback.Rating)
+                                    {
+                                        <span>★</span>
+                                    }
+                                    else
+                                    {
+                                        <span>☆</span>
+                                    }
+                                }
+                            </span>
+                            (@feedback.Rating/5)
+                        </div>
+
+                        <div class="mb-3">
+                            <strong>Comments:</strong>
+
+                            <div class="border rounded p-3 mt-2 bg-light">
+                                @feedback.Comments
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <strong>Submitted On:</strong>
+                            @feedback.CreatedAt.ToLocalTime()
+                            .ToString("dd MMM yyyy hh:mm tt")
+                        </div>
+
+                        <hr />
+                    }
+
+                    <h5 class="mb-3">Admin Decision</h5>
+
+                    <form asp-controller="Admin"
+                          asp-action="ModerateFeedback"
+                          asp-route-id="@feedback?.Id"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="FeedbackId" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Status" class="form-label">
+                                Select Decision
+                            </label>
+
+                            <select asp-for="Status"
+                                    class="form-select">
+                                <option value="">-- Select Decision --</option>
+                                <option value="2">Approve Feedback</option>
+                                <option value="3">Reject Feedback</option>
+                            </select>
+
+                            <span asp-validation-for="Status"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Submit Decision
+                            </button>
+
+                            <a asp-controller="Admin"
+                               asp-action="Feedbacks"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

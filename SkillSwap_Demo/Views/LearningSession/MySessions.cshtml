@@ -1,0 +1,200 @@
+﻿@model List<SkillSwap_Demo.ViewModels.LearningSessionViewModel>
+@using SkillSwap_Demo.Enums
+
+@{
+    ViewData["Title"] = "My Learning Sessions";
+}
+
+<div class="container py-4">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">My Learning Sessions</h2>
+            <p class="text-muted mb-0">
+                Manage and track your learning sessions.
+            </p>
+        </div>
+
+        <a asp-controller="ExchangeRequest"
+           asp-action="ReceivedRequests"
+           class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Exchange Requests
+        </a>
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Error Message -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <!-- Session Count -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-calendar-event fs-2 text-primary me-3"></i>
+                    <div>
+                        <h5 class="mb-0">@Model.Count Session(s)</h5>
+                        <small class="text-muted">
+                            Your total learning sessions
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sessions Table -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Session</th>
+                                <th>Exchange Partner</th>
+                                <th>Date & Time</th>
+                                <th>Duration</th>
+                                <th>Mode</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                // Identify the other participant.
+                                var currentUserId = User.FindFirst(
+                                    System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+                                var partnerName = item.SenderId == currentUserId
+                                    ? item.ReceiverName
+                                    : item.SenderName;
+
+                                <tr>
+                                    <td>
+                                        <span class="fw-semibold">
+                                            @item.Title
+                                        </span>
+                                        <br />
+                                        <small class="text-muted">
+                                            Request #@item.ExchangeRequestId
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        <i class="bi bi-person-circle me-1"></i>
+                                        @partnerName
+                                    </td>
+
+                                    <td>
+                                        @item.ScheduledDate.ToString("dd MMM yyyy")
+                                        <br />
+                                        <small class="text-muted">
+                                            @item.ScheduledDate.ToString("hh:mm tt")
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        @item.Duration min
+                                    </td>
+
+                                    <td>
+                                        @item.LearningMode
+                                    </td>
+
+                                    <td>
+                                        @if (item.Status == LearningSessionStatus.SCHEDULED)
+                                        {
+                                            <span class="badge bg-primary">Scheduled</span>
+                                        }
+                                        else if (item.Status == LearningSessionStatus.COMPLETED)
+                                        {
+                                            <span class="badge bg-success">Completed</span>
+                                        }
+                                        else if (item.Status == LearningSessionStatus.CANCELLED)
+                                        {
+                                            <span class="badge bg-danger">Cancelled</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-2">
+
+                                            <!-- View Details -->
+                                            <a asp-controller="LearningSession"
+                                               asp-action="Details"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-primary"
+                                               title="View Details">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+
+                                            <!-- Edit only scheduled sessions -->
+                                            @if (item.Status == LearningSessionStatus.SCHEDULED)
+                                            {
+                                                <a asp-controller="LearningSession"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@item.Id"
+                                                   class="btn btn-sm btn-outline-warning"
+                                                   title="Edit Session">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Empty State -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+
+                <i class="bi bi-calendar-x display-3 text-muted"></i>
+
+                <h4 class="mt-3">No Learning Sessions Yet</h4>
+
+                <p class="text-muted">
+                    You haven't scheduled any learning sessions.
+                    Accept an exchange request and schedule your first session.
+                </p>
+
+                <a asp-controller="ExchangeRequest"
+                   asp-action="ReceivedRequests"
+                   class="btn btn-primary mt-2">
+                    View Exchange Requests
+                </a>
+
+            </div>
+        </div>
+    }
+
+</div>

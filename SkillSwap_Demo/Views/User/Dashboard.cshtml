@@ -1,0 +1,241 @@
+﻿@{
+    ViewData["Title"] = "User Dashboard";
+}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>Welcome to SkillSwap!</h2>
+        <p class="text-muted">
+            Connect with people, exchange skills, and learn something new.
+        </p>
+    </div>
+
+    <!-- Skill Management -->
+    <h4 class="mb-3">Skill Management</h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Browse Skills</h5>
+                    <p class="card-text">
+                        Explore the available skills in SkillSwap.
+                    </p>
+                    <a asp-controller="Skill"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Browse Skills
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">My Skills</h5>
+                    <p class="card-text">
+                        Manage the skills you can teach or want to learn.
+                    </p>
+                    <a asp-controller="UserSkill"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Manage My Skills
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Find Matches</h5>
+                    <p class="card-text">
+                        Find users whose skills match your learning interests.
+                    </p>
+                    <a asp-controller="Matching"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Find Matches
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Exchange Request Management -->
+    <h4 class="mb-3">Exchange Requests</h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Send Request</h5>
+                    <p class="card-text">
+                        Send a skill exchange request to another user.
+                    </p>
+                    <a asp-controller="ExchangeRequest"
+                       asp-action="Create"
+                       class="btn btn-primary">
+                        Send Request
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Sent Requests</h5>
+                    <p class="card-text">
+                        Track the status of your sent requests.
+                    </p>
+                    <a asp-controller="ExchangeRequest"
+                       asp-action="SentRequests"
+                       class="btn btn-primary">
+                        View Sent Requests
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Received Requests</h5>
+                    <p class="card-text">
+                        Review and respond to requests from other users.
+                    </p>
+                    <a asp-controller="ExchangeRequest"
+                       asp-action="ReceivedRequests"
+                       class="btn btn-primary">
+                        View Received Requests
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Learning Session Management -->
+    <h4 class="mb-3">Learning Sessions</h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">My Sessions</h5>
+                    <p class="card-text">
+                        View and manage your scheduled learning sessions.
+                    </p>
+                    <a asp-controller="LearningSession"
+                       asp-action="MySessions"
+                       class="btn btn-primary">
+                        View Sessions
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Feedback Management -->
+    <h4 class="mb-3">Feedback</h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">My Feedback</h5>
+                    <p class="card-text">
+                        View the feedback you have submitted.
+                    </p>
+                    <a asp-controller="Feedback"
+                       asp-action="MyFeedback"
+                       class="btn btn-primary">
+                        View My Feedback
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Received Feedback</h5>
+                    <p class="card-text">
+                        View feedback received from other users.
+                    </p>
+                    <a asp-controller="Feedback"
+                       asp-action="ReceivedFeedback"
+                       class="btn btn-primary">
+                        View Received Feedback
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Account Management -->
+    <h4 class="mb-3">Account Management</h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">My Profile</h5>
+                    <p class="card-text">
+                        View your personal information.
+                    </p>
+                    <a asp-controller="User"
+                       asp-action="Profile"
+                       class="btn btn-primary">
+                        View Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Edit Profile</h5>
+                    <p class="card-text">
+                        Update your profile information.
+                    </p>
+                    <a asp-controller="User"
+                       asp-action="EditProfile"
+                       class="btn btn-primary">
+                        Edit Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Change Password</h5>
+                    <p class="card-text">
+                        Update your account password.
+                    </p>
+                    <a asp-controller="User"
+                       asp-action="ChangePassword"
+                       class="btn btn-primary">
+                        Change Password
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

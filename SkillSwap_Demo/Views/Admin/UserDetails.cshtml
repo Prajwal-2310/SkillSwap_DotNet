@@ -1,0 +1,106 @@
+﻿@model SkillSwap_Demo.ViewModels.AdminUserViewModel
+
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">User Profile Details</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-primary text-white
+                            d-inline-flex justify-content-center
+                            align-items-center"
+                             style="width: 85px; height: 85px; font-size: 32px;">
+                            @(string.IsNullOrWhiteSpace(Model.FullName)
+                                ? "U"
+                                : Model.FullName.Substring(0, 1).ToUpper())
+                        </div>
+
+                        <h4 class="mt-2">@Model.FullName</h4>
+
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">Active Account</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive Account</span>
+                        }
+                    </div>
+
+                    <hr />
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">User ID</div>
+                        <div class="col-sm-8">@Model.Id</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Full Name</div>
+                        <div class="col-sm-8">@Model.FullName</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Email</div>
+                        <div class="col-sm-8">@Model.Email</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Location</div>
+                        <div class="col-sm-8">
+                            @(Model.Location ?? "Not specified")
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Learning Mode</div>
+                        <div class="col-sm-8">@Model.LearningMode</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Role</div>
+                        <div class="col-sm-8">@Model.Role</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Account Status</div>
+                        <div class="col-sm-8">
+                            @(Model.IsActive ? "Active" : "Inactive")
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Registered On</div>
+                        <div class="col-sm-8">
+                            @Model.CreatedAt.ToLocalTime().ToString("dd MMMM yyyy")
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Admin"
+                           asp-action="Users"
+                           class="btn btn-secondary">
+                            Back to Users
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,203 @@
+﻿@model List<SkillSwap_Demo.ViewModels.FeedbackViewModel>
+@using SkillSwap_Demo.Enums
+
+@{
+    ViewData["Title"] = "My Feedback";
+}
+
+<div class="container py-4">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">My Feedback</h2>
+            <p class="text-muted mb-0">
+                Track the feedback you have submitted.
+            </p>
+        </div>
+
+        <a asp-controller="LearningSession"
+           asp-action="MySessions"
+           class="btn btn-outline-primary">
+            <i class="bi bi-calendar-event me-1"></i>
+            My Sessions
+        </a>
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Error Message -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <!-- Feedback Summary -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-chat-square-text fs-2 text-primary me-3"></i>
+
+                    <div>
+                        <h5 class="mb-0">
+                            @Model.Count Feedback Record(s)
+                        </h5>
+                        <small class="text-muted">
+                            Total feedback submitted by you
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Table -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Reviewee</th>
+                                <th>Skill</th>
+                                <th>Session</th>
+                                <th>Rating</th>
+                                <th>Status</th>
+                                <th>Submitted On</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <!-- Reviewee -->
+                                    <td>
+                                        <i class="bi bi-person-circle me-1"></i>
+                                        <span class="fw-semibold">
+                                            @item.RevieweeName
+                                        </span>
+                                    </td>
+
+                                    <!-- Skill -->
+                                    <td>
+                                        <span class="badge bg-info text-dark">
+                                            @item.SkillName
+                                        </span>
+                                    </td>
+
+                                    <!-- Session -->
+                                    <td>
+                                        @item.SessionTitle
+                                    </td>
+
+                                    <!-- Rating -->
+                                    <td>
+                                        <span class="text-warning">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                if (i <= item.Rating)
+                                                {
+                                                    <i class="bi bi-star-fill"></i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="bi bi-star"></i>
+                                                }
+                                            }
+                                        </span>
+
+                                        <small class="text-muted">
+                                            (@item.Rating/5)
+                                        </small>
+                                    </td>
+
+                                    <!-- Feedback Status -->
+                                    <td>
+                                        @if (item.Status == FeedbackStatus.PENDING)
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                        }
+                                        else if (item.Status == FeedbackStatus.APPROVED)
+                                        {
+                                            <span class="badge bg-success">
+                                                Approved
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Rejected
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- Submission Date -->
+                                    <td>
+                                        @item.CreatedAt.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <!-- Details Action -->
+                                    <td>
+                                        <a asp-controller="Feedback"
+                                           asp-action="Details"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye me-1"></i>
+                                            View
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Empty State -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+
+                <i class="bi bi-chat-square-dots display-3 text-muted"></i>
+
+                <h4 class="mt-3">No Feedback Submitted Yet</h4>
+
+                <p class="text-muted">
+                    You haven't submitted any feedback.
+                    Complete a learning session to share your experience.
+                </p>
+
+                <a asp-controller="LearningSession"
+                   asp-action="MySessions"
+                   class="btn btn-primary mt-2">
+                    View My Sessions
+                </a>
+
+            </div>
+        </div>
+    }
+
+</div>

@@ -1,0 +1,366 @@
+﻿@model SkillSwap_Demo.ViewModels.LearningSessionViewModel
+@using SkillSwap_Demo.Enums
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Session Details";
+
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+    var isSender = Model.SenderId == currentUserId;
+    var isReceiver = Model.ReceiverId == currentUserId;
+
+    var currentUserConfirmed = isSender
+        ? Model.SenderConfirmed
+        : Model.ReceiverConfirmed;
+
+    var otherUserConfirmed = isSender
+        ? Model.ReceiverConfirmed
+        : Model.SenderConfirmed;
+
+    var partnerName = isSender
+        ? Model.ReceiverName
+        : Model.SenderName;
+}
+
+<div class="container py-4">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Session Details</h2>
+            <p class="text-muted mb-0">
+                View and manage your learning session.
+            </p>
+        </div>
+
+        <a asp-action="MySessions"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to My Sessions
+        </a>
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Error Message -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+
+        <!-- Main Session Information -->
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        @Model.Title
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- Session Status -->
+                    <div class="mb-4">
+                        <label class="text-muted small fw-semibold">
+                            SESSION STATUS
+                        </label>
+                        <div class="mt-1">
+                            @if (Model.Status == LearningSessionStatus.SCHEDULED)
+                            {
+                                <span class="badge bg-primary fs-6">Scheduled</span>
+                            }
+                            else if (Model.Status == LearningSessionStatus.COMPLETED)
+                            {
+                                <span class="badge bg-success fs-6">Completed</span>
+                            }
+                            else if (Model.Status == LearningSessionStatus.CANCELLED)
+                            {
+                                <span class="badge bg-danger fs-6">Cancelled</span>
+                            }
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- Session Information -->
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-semibold">
+                                SCHEDULED DATE
+                            </label>
+                            <p class="fw-semibold mb-0">
+                                <i class="bi bi-calendar3 text-primary me-2"></i>
+                                @Model.ScheduledDate.ToString("dd MMMM yyyy")
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-semibold">
+                                SCHEDULED TIME
+                            </label>
+                            <p class="fw-semibold mb-0">
+                                <i class="bi bi-clock text-primary me-2"></i>
+                                @Model.ScheduledDate.ToString("hh:mm tt")
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-semibold">
+                                DURATION
+                            </label>
+                            <p class="fw-semibold mb-0">
+                                <i class="bi bi-hourglass-split text-primary me-2"></i>
+                                @Model.Duration Minutes
+                            </p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-semibold">
+                                LEARNING MODE
+                            </label>
+                            <p class="fw-semibold mb-0">
+                                <i class="bi bi-laptop text-primary me-2"></i>
+                                @Model.LearningMode
+                            </p>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="text-muted small fw-semibold">
+                                ADDITIONAL NOTES
+                            </label>
+                            <p class="mb-0">
+                                @(string.IsNullOrWhiteSpace(Model.Notes)
+                                    ? "No additional notes provided."
+                                    : Model.Notes)
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- Participant Information -->
+                    <h5 class="fw-bold mb-3">Participants</h5>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <div class="border rounded p-3 h-100">
+                                <small class="text-muted">SENDER</small>
+                                <h6 class="mt-2 mb-0">
+                                    <i class="bi bi-person-circle me-2"></i>
+                                    @Model.SenderName
+                                </h6>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="border rounded p-3 h-100">
+                                <small class="text-muted">RECEIVER</small>
+                                <h6 class="mt-2 mb-0">
+                                    <i class="bi bi-person-circle me-2"></i>
+                                    @Model.ReceiverName
+                                </h6>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- Completion Confirmation -->
+                    <h5 class="fw-bold mb-3">
+                        Completion Confirmation
+                    </h5>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <div class="border rounded p-3">
+                                <small class="text-muted">SENDER CONFIRMATION</small>
+
+                                <div class="mt-2">
+                                    @if (Model.SenderConfirmed)
+                                    {
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-check-circle me-1"></i>
+                                            Confirmed
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="border rounded p-3">
+                                <small class="text-muted">RECEIVER CONFIRMATION</small>
+
+                                <div class="mt-2">
+                                    @if (Model.ReceiverConfirmed)
+                                    {
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-check-circle me-1"></i>
+                                            Confirmed
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    @if (Model.Status == LearningSessionStatus.SCHEDULED)
+                    {
+                        <div class="alert alert-info mt-4 mb-0">
+                            @if (currentUserConfirmed)
+                            {
+                                <i class="bi bi-info-circle me-2"></i>
+                                <span>
+                                    You have confirmed this session.
+                                    Waiting for @partnerName to confirm.
+                                </span>
+                            }
+                            else
+                            {
+                                <i class="bi bi-info-circle me-2"></i>
+                                <span>
+                                    Once the session is completed, confirm it below.
+                                </span>
+                            }
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions Sidebar -->
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light py-3">
+                    <h5 class="mb-0">Session Actions</h5>
+                </div>
+
+                <div class="card-body">
+
+                    @if (Model.Status == LearningSessionStatus.SCHEDULED)
+                    {
+                        <!-- Edit Session -->
+                        <a asp-action="Edit"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-outline-warning w-100 mb-3">
+                            <i class="bi bi-pencil me-2"></i>
+                            Edit Session
+                        </a>
+
+                        <!-- Confirm Completion -->
+                        @if (!currentUserConfirmed)
+                        {
+                            <form asp-action="ConfirmCompletion"
+                                  asp-route-id="@Model.Id"
+                                  method="post"
+                                  class="mb-3">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-success w-100">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    Confirm Completion
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    class="btn btn-success w-100 mb-3"
+                                    disabled>
+                                <i class="bi bi-check-circle me-2"></i>
+                                Already Confirmed
+                            </button>
+                        }
+
+                        <!-- Cancel Session -->
+                        <form asp-action="Cancel"
+                              asp-route-id="@Model.Id"
+                              method="post"
+                              onsubmit="return confirm('Are you sure you want to cancel this learning session?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger w-100">
+                                <i class="bi bi-x-circle me-2"></i>
+                                Cancel Session
+                            </button>
+                        </form>
+                    }
+                    else if (Model.Status == LearningSessionStatus.COMPLETED)
+                    {
+                        <div class="alert alert-success mb-0">
+                            <i class="bi bi-check-circle me-2"></i>
+                            This learning session has been completed.
+                        </div>
+                    }
+                    else if (Model.Status == LearningSessionStatus.CANCELLED)
+                    {
+                        <div class="alert alert-danger mb-0">
+                            <i class="bi bi-x-circle me-2"></i>
+                            This learning session has been cancelled.
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+            <!-- Session Metadata -->
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-body">
+                    <h6 class="fw-bold">Session Information</h6>
+
+                    <p class="small text-muted mb-1">
+                        Session ID: #@Model.Id
+                    </p>
+
+                    <p class="small text-muted mb-0">
+                        Exchange Request ID: #@Model.ExchangeRequestId
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

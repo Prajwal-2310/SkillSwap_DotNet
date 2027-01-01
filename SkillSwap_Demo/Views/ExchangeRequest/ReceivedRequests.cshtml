@@ -1,0 +1,157 @@
+﻿@model List<SkillSwap_Demo.ViewModels.ExchangeRequestViewModel>
+
+@{
+    ViewData["Title"] = "Received Requests";
+}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2>Received Exchange Requests</h2>
+        <p class="text-muted">
+            Manage the skill exchange requests received from other users.
+        </p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            You haven't received any exchange requests yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sender</th>
+                            <th>Offered Skill</th>
+                            <th>Requested Skill</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Responded At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var request in Model)
+                        {
+                            <tr>
+                                <td>@request.SenderName</td>
+
+                                <td>@request.OfferedSkillName</td>
+
+                                <td>@request.RequestedSkillName</td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(request.Message)
+                                        ? "No message"
+                                        : request.Message)
+                                </td>
+
+                                <td>
+                                    @switch (request.Status)
+                                    {
+                                        case SkillSwap_Demo.Enums.ExchangeRequestStatus.PENDING:
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                            break;
+
+                                        case SkillSwap_Demo.Enums.ExchangeRequestStatus.ACCEPTED:
+                                            <span class="badge bg-success">Accepted</span>
+                                            break;
+
+                                        case SkillSwap_Demo.Enums.ExchangeRequestStatus.REJECTED:
+                                            <span class="badge bg-danger">Rejected</span>
+                                            break;
+
+                                        case SkillSwap_Demo.Enums.ExchangeRequestStatus.CANCELLED:
+                                            <span class="badge bg-secondary">Cancelled</span>
+                                            break;
+                                    }
+                                </td>
+
+                                <td>
+                                    @request.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    @(request.RespondedAt.HasValue
+                                        ? request.RespondedAt.Value.ToLocalTime().ToString("dd MMM yyyy")
+                                        : "-")
+                                </td>
+
+                                <td>
+                                    @if (request.Status == SkillSwap_Demo.Enums.ExchangeRequestStatus.PENDING)
+                                    {
+                                        <div class="d-flex gap-2">
+
+                                            <form asp-controller="ExchangeRequest"
+                                                  asp-action="Accept"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="requestId"
+                                                       value="@request.Id" />
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-success">
+                                                    Accept
+                                                </button>
+                                            </form>
+
+                                            <form asp-controller="ExchangeRequest"
+                                                  asp-action="Reject"
+                                                  method="post"
+                                                  onsubmit="return confirm('Are you sure you want to reject this request?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="requestId"
+                                                       value="@request.Id" />
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-danger">
+                                                    Reject
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No action</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    }
+
+</div>

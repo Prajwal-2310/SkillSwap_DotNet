@@ -1,0 +1,127 @@
+﻿@model List<SkillSwap_Demo.ViewModels.UserReportViewModel>
+
+@{
+    ViewData["Title"] = "All Reports";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Feedback Reports Management</h2>
+
+        <a asp-controller="UserReport"
+           asp-action="AllReports"
+           class="btn btn-outline-primary">
+            Refresh
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            No reports have been submitted yet.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Feedback ID</th>
+                        <th>Reported By</th>
+                        <th>Feedback Reviewer</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Submitted On</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var report in Model)
+                    {
+                        <tr>
+                            <td>@report.Id</td>
+
+                            <td>@report.FeedbackId</td>
+
+                            <td>@report.ReportedByUserName</td>
+
+                            <td>@report.FeedbackReviewerName</td>
+
+                            <td>
+                                @(report.Reason.Length > 50
+                                    ? report.Reason.Substring(0, 50) + "..."
+                                    : report.Reason)
+                            </td>
+
+                            <td>
+                                @if (report.Status.ToString() == "PENDING")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                }
+                                else if (report.Status.ToString() == "RESOLVED")
+                                {
+                                    <span class="badge bg-success">
+                                        Resolved
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @report.Status
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @report.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                            </td>
+
+                            <td>
+                                <div class="d-flex gap-2">
+
+                                    <a asp-controller="UserReport"
+                                       asp-action="Details"
+                                       asp-route-id="@report.Id"
+                                       class="btn btn-sm btn-info">
+                                        Details
+                                    </a>
+
+                                    @if (report.Status.ToString() == "PENDING")
+                                    {
+                                        <a asp-controller="UserReport"
+                                           asp-action="Moderate"
+                                           asp-route-id="@report.Id"
+                                           class="btn btn-sm btn-warning">
+                                            Review
+                                        </a>
+                                    }
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

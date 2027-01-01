@@ -1,0 +1,140 @@
+﻿@model SkillSwap_Demo.ViewModels.UserReportViewModel
+
+@{
+    ViewData["Title"] = "Report Details";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Report Details #@Model.Id</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <strong>Report ID:</strong>
+                        <span>@Model.Id</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Feedback ID:</strong>
+                        <span>@Model.FeedbackId</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Feedback Reviewer:</strong>
+                        <span>@Model.FeedbackReviewerName</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Reported By:</strong>
+                        <span>@Model.ReportedByUserName</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Reason for Reporting:</strong>
+                        <div class="border rounded p-3 mt-2 bg-light">
+                            @Model.Reason
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Report Status:</strong>
+
+                        @if (Model.Status.ToString() == "PENDING")
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        }
+                        else if (Model.Status.ToString() == "RESOLVED")
+                        {
+                            <span class="badge bg-success">
+                                Resolved
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @Model.Status
+                            </span>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Submitted On:</strong>
+                        <span>
+                            @Model.CreatedAt.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")
+                        </span>
+                    </div>
+
+                    <hr />
+
+                    <h5>Admin Resolution</h5>
+
+                    @if (Model.Status.ToString() == "PENDING")
+                    {
+                        <div class="alert alert-info">
+                            Your report is waiting for admin review.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="mb-3">
+                            <strong>Resolution Note:</strong>
+
+                            <div class="border rounded p-3 mt-2 bg-light">
+                                @(string.IsNullOrWhiteSpace(Model.ResolutionNote)
+                                    ? "No resolution note provided."
+                                    : Model.ResolutionNote)
+                            </div>
+                        </div>
+
+                        @if (Model.ResolvedAt.HasValue)
+                        {
+                            <div class="mb-3">
+                                <strong>Reviewed On:</strong>
+                                @Model.ResolvedAt.Value.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")
+                            </div>
+                        }
+                    }
+
+                    <div class="mt-4">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="UserReport"
+                               asp-action="Moderate"
+                               asp-route-id="@Model.Id"
+                               class="btn btn-warning">
+                                Moderate Report
+                            </a>
+
+                            <a asp-controller="UserReport"
+                               asp-action="AllReports"
+                               class="btn btn-secondary">
+                                Back to All Reports
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="UserReport"
+                               asp-action="MyReports"
+                               class="btn btn-secondary">
+                                Back to My Reports
+                            </a>
+                        }
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

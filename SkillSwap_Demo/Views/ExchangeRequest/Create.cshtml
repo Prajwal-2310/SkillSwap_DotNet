@@ -1,0 +1,134 @@
+﻿@model SkillSwap_Demo.ViewModels.CreateExchangeRequestViewModel
+
+@{
+    ViewData["Title"] = "Send Exchange Request";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Send Exchange Request</h4>
+                </div>
+
+                <div class="card-body">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["Error"]
+                        </div>
+                    }
+
+                    <form asp-controller="ExchangeRequest"
+                          asp-action="Create"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ReceiverId"
+                                   class="form-label">
+                                Select Receiver
+                            </label>
+
+                            <select asp-for="ReceiverId"
+                                    asp-items="Model.Receivers"
+                                    class="form-select">
+                                <option value="">-- Select Receiver --</option>
+                            </select>
+
+                            <span asp-validation-for="ReceiverId"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="OfferedSkillId"
+                                   class="form-label">
+                                Skill You Can Teach
+                            </label>
+
+                            <select asp-for="OfferedSkillId"
+                                    asp-items="Model.OfferedSkills"
+                                    class="form-select">
+                                <option value="0">-- Select Offered Skill --</option>
+                            </select>
+
+                            <span asp-validation-for="OfferedSkillId"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="RequestedSkillId"
+                                   class="form-label">
+                                Skill You Want to Learn
+                            </label>
+
+                            <select asp-for="RequestedSkillId"
+                                    asp-items="Model.RequestedSkills"
+                                    class="form-select">
+                                <option value="0">-- Select Requested Skill --</option>
+                            </select>
+
+                            <span asp-validation-for="RequestedSkillId"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Message"
+                                   class="form-label">
+                                Message (Optional)
+                            </label>
+
+                            <textarea asp-for="Message"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Introduce yourself and explain what you would like to exchange...">
+                            </textarea>
+
+                            <span asp-validation-for="Message"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-controller="Matching"
+                               asp-action="Index"
+                               class="btn btn-secondary">
+                                Back
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                <i class="bi bi-send"></i>
+                                Send Request
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

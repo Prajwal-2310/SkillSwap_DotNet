@@ -1,0 +1,128 @@
+﻿@model SkillSwap_Demo.ViewModels.EditProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile - SkillSwap";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card shadow-sm border-0 rounded-3">
+
+                <!-- Card Header -->
+                <div class="card-header bg-primary text-white text-center py-4 rounded-top-3">
+                    <h3 class="mb-1 fw-bold">Edit Profile</h3>
+                    <p class="mb-0 small text-white-50">
+                        Update your SkillSwap profile information
+                    </p>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body p-4 p-md-5">
+
+                    <form asp-controller="User"
+                          asp-action="EditProfile"
+                          method="post">
+
+                        <!-- General Error Message -->
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger"
+                             role="alert">
+                        </div>
+
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            <label asp-for="FullName"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <input asp-for="FullName"
+                                   class="form-control"
+                                   placeholder="Enter your full name" />
+
+                            <span asp-validation-for="FullName"
+                                  class="text-danger small">
+                            </span>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label asp-for="Location"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <input asp-for="Location"
+                                   class="form-control"
+                                   placeholder="Enter your location" />
+
+                            <span asp-validation-for="Location"
+                                  class="text-danger small">
+                            </span>
+                        </div>
+
+                        <!-- Learning Mode -->
+                        <div class="mb-3">
+                            <label asp-for="LearningMode"
+                                   class="form-label fw-semibold">
+                                Preferred Learning Mode
+                            </label>
+
+                            <select asp-for="LearningMode"
+                                    class="form-select">
+                                <option value="">-- Select Learning Mode --</option>
+                                <option value="ONLINE">Online</option>
+                                <option value="OFFLINE">Offline</option>
+                                <option value="BOTH">Both</option>
+                            </select>
+
+                            <span asp-validation-for="LearningMode"
+                                  class="text-danger small">
+                            </span>
+                        </div>
+
+                        <!-- Availability -->
+                        <div class="mb-4">
+                            <label asp-for="Availability"
+                                   class="form-label fw-semibold">
+                            </label>
+
+                            <textarea asp-for="Availability"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Example: Weekdays after 6 PM, Weekends">
+                            </textarea>
+
+                            <span asp-validation-for="Availability"
+                                  class="text-danger small">
+                            </span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-controller="User"
+                               asp-action="Profile"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary fw-semibold">
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

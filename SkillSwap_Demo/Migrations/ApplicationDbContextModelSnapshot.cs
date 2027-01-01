@@ -307,6 +307,9 @@ namespace SkillSwap_Demo.Migrations
                     b.Property<int>("RequestedSkillId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("RespondedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("SenderId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
